@@ -1,10 +1,10 @@
-
-
+import FeaturedMovie from "../components/FeaturedMovie";
 
 const HomeScreen = () => {
   return (
-  
-    <div></div>
+<main  className="w-full">
+  <FeaturedMovie/>
+</main>
   );
 };
 
