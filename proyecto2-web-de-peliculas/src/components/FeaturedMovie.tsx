@@ -1,4 +1,3 @@
-
 import { useNavigate } from "react-router";
 
 const FeaturedMovie = () => {
@@ -7,7 +6,7 @@ const FeaturedMovie = () => {
     return (
         <section className="w-full bg-slate-950">
 
-            <div className="relative min-h-[420px] sm:min-h-[480px] md:min-h-[520px] lg:min-h-[580px] flex items-end">
+            <div className="relative min-h-[420px] sm:min-h-[480px] md:min-h-[520px] lg:min-h-[580px] flex items-end overflow-hidden">
 
                 {/* Imagen de fondo */}
                 <img
