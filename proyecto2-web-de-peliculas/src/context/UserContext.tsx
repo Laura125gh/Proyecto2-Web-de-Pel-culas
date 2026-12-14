@@ -4,18 +4,19 @@ import { createContext, useState } from 'react';
 export const UserContext = createContext(null);
 
 const UserContextProvider = ({ children }) => {
-
     const [user, setUser] = useState(null);
 
-    // Funcion de inicio de sesión
     const logIn = (correo, password) => {
-        const users = JSON.parse(localStorage.getItem("users")) || null;
+        let users = JSON.parse(localStorage.getItem("users")) || [];
 
-        if (!users) {
-            return { ok: false, message: "No hay datos de usuarios en la BD" };
+        if (users.length === 0) {
+            users = [
+                { id: 1, correo: "admin@gmail.com", password: "admin123", rol: "admin" }
+            ];
+            localStorage.setItem("users", JSON.stringify(users));
         }
 
-        const findUser = users.find((users) => users.correo === correo && users.password === password);
+        const findUser = users.find((u) => u.correo === correo && u.password === password);
 
         if (!findUser) {
             return { ok: false, message: "Correo o contraseña incorrecta" };
@@ -25,15 +26,10 @@ const UserContextProvider = ({ children }) => {
             return { ok: true, message: "Login ok!" };
         };
     };
-      
 
-
-     // Funcion para cerrar sesión
-     const logOut = () => {
-     setUser(null);
-      };
-
-
+    const logOut = () => {
+        setUser(null);
+    };
 
     return (
         <UserContext.Provider value={{ user, logIn, logOut }}>

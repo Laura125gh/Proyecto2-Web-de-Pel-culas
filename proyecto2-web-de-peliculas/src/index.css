@@ -9,3 +9,18 @@
   transform: translateY(-10px) scale(1.03);
   box-shadow: 0 15px 30px rgba(255, 255, 255, 0.25);
 }
+
+/* Arreglo para que no salga la línea blanca en el celu */
+* {
+  box-sizing: border-box;
+}
+html, body, #root {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  margin: 0;
+  padding: 0;
+}
+img {
+  max-width: 100%;
+}
