@@ -5,7 +5,7 @@ export function CategorySlider({ categoria }: { categoria: string }) {
   const lista = peliculas.filter((p) => p.categoria === categoria && p.publicado);
 
   return (
-    <div style={{ width: "100%", padding: "20px 40px", boxSizing: "border-box", background: "black" }}>
+    <div style={{ width: "100%", padding: "20px 40px", boxSizing: "border-box",background: "#060D19"}}>
       <h2 style={{ color: "white", fontSize: "26px", marginBottom: "16px" }}>{categoria}</h2>
 
       <div style={{
@@ -15,7 +15,7 @@ export function CategorySlider({ categoria }: { categoria: string }) {
         width: "100%",
       }}>
         {lista.map((p) => (
-          <div key={p.codigo} className="tarjeta-peli" style={{ background: "black", borderRadius: "12px", overflow: "hidden", border: "1px solid #333" }}>
+          <div key={p.codigo} className="tarjeta-peli" style={{  background: "#0B1423", borderRadius: "12px", overflow: "hidden", border: "1px solid #333" }}>
             <img
               src={p.imagen}
               alt={p.nombre}

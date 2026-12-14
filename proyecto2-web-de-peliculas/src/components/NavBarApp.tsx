@@ -33,14 +33,15 @@ const NavBarApp = () => {
 
                 {/* Buscador - Franja azul */}
                 <div className="relative flex-1 max-w-sm ml-2 sm:ml-4 mr-auto">
-                    <div className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-lg">
-                        <span>🔍</span>
+                    <div className="flex items-center gap-2 bg-[#060D19] border border-blue-400/30 rounded-full px-3 sm:px-4 py-2 shadow-lg w-full max-w-md">
+                         <i className="bi bi-search text-blue-300/70 text-lg"></i>
+
                         <input
                             type="text"
                             value={busqueda}
                             onChange={(e) => setBusqueda(e.target.value)}
                             placeholder="Buscar películas y series"
-                            className="w-full bg-transparent outline-none text-black text-sm placeholder:text-gray-500"
+                            className="w-full min-w-0 bg-transparent outline-none text-white text-sm sm:text-base placeholder:text-blue-200/60"
                         />
                     </div>
 
