@@ -1,9 +1,11 @@
 
-
-
-
-
 import { useState, useEffect } from 'react';
+import { peliculas as peliculasIniciales } from "../data/peliculas";
+
+
+
+
+
 
 const AdminScreen = () => {
     const [peliculas, setPeliculas] = useState<any[]>([]);
@@ -14,11 +16,25 @@ const AdminScreen = () => {
     const [nombre, setNombre] = useState("");
     const [categoria, setCategoria] = useState("");
     const [descripcion, setDescripcion] = useState("");
+
+    const [imagen, setImagen] = useState("");
+
     const [publicado, setPublicado] = useState(true);
 
+
+
+    // Este useEffect sirve para que, cuando ingreses al Panel de Administración, se carguen automáticamente
+    //  las películas.
+
     useEffect(() => {
-        const guardadas = JSON.parse(localStorage.getItem("movies") || "[]");
-        setPeliculas(guardadas);
+        const guardadas = localStorage.getItem("movies");
+
+        if (guardadas && JSON.parse(guardadas).length > 0) {
+            setPeliculas(JSON.parse(guardadas));
+        } else {
+            setPeliculas(peliculasIniciales);
+            localStorage.setItem("movies", JSON.stringify(peliculasIniciales));
+        }
     }, []);
 
     const guardarEnStorage = (lista: any[]) => {
@@ -32,6 +48,9 @@ const AdminScreen = () => {
         setNombre("");
         setCategoria("");
         setDescripcion("");
+
+        setImagen("");
+
         setPublicado(true);
         setMostrarModal(true);
     };
@@ -42,6 +61,9 @@ const AdminScreen = () => {
         setNombre(p.nombre);
         setCategoria(p.categoria);
         setDescripcion(p.descripcion);
+
+        setImagen(p.imagen || "");
+
         setPublicado(p.publicado);
         setMostrarModal(true);
     };
@@ -54,7 +76,7 @@ const AdminScreen = () => {
         if (editando) {
             const nuevaLista = peliculas.map((p) =>
                 p.codigo === editando.codigo
-                    ? { ...p, codigo, nombre, categoria, descripcion, publicado }
+                    ? { ...p, codigo, nombre, categoria, descripcion, imagen, publicado }
                     : p
             );
             guardarEnStorage(nuevaLista);
@@ -63,7 +85,17 @@ const AdminScreen = () => {
                 alert("Ese código ya existe");
                 return;
             }
-            const nuevaLista = [...peliculas, { codigo, nombre, categoria, descripcion, publicado, destacada: false }];
+
+            const nuevaLista = [...peliculas, {
+                codigo,
+                nombre,
+                categoria,
+                descripcion,
+                imagen,
+                publicado,
+                destacada: false
+            }];
+
             guardarEnStorage(nuevaLista);
         }
         setMostrarModal(false);
@@ -150,7 +182,23 @@ const AdminScreen = () => {
                         <label>Categoría</label>
                         <input value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Acción, Comedia..." className="w-full border p-2 rounded mb-2" />
                         <label>Descripción breve</label>
-                        <textarea value={descripcion} onChange={(e) => setDescripcion(e.target.value)} className="w-full border p-2 rounded mb-2" />
+                        <textarea
+                            value={descripcion}
+                            onChange={(e) => setDescripcion(e.target.value)}
+                            className="w-full border p-2 rounded mb-2"
+                        />
+
+
+                        <label>URL de la imagen</label>
+                        <input
+                            type="text"
+                            value={imagen}
+                            onChange={(e) => setImagen(e.target.value)}
+                            placeholder="Pegá aquí el enlace de la imagen"
+                            className="w-full border p-2 rounded mb-2"
+                        />
+
+
                         <label className="flex gap-2 items-center">
                             <input type="checkbox" checked={publicado} onChange={(e) => setPublicado(e.target.checked)} />
                             Publicado

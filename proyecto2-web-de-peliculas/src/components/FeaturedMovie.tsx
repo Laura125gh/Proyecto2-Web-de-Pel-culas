@@ -1,7 +1,27 @@
 import { useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import type { Pelicula } from "../data/peliculas";
 
+
+// Busca en localStorage la película destacada y publicada para mostrarla en Inicio.
 const FeaturedMovie = () => {
     const navigate = useNavigate();
+    const [peliculaDestacada, setPeliculaDestacada] = useState<Pelicula | null>(null);
+
+    useEffect(() => {
+        const guardadas = localStorage.getItem("movies");
+
+        if (guardadas) {
+            const peliculas: Pelicula[] = JSON.parse(guardadas);
+            const destacada = peliculas.find((p) => p.destacada && p.publicado);
+
+            setPeliculaDestacada(destacada || null);
+        }
+    }, []);
+
+    if (!peliculaDestacada) {
+        return null;
+    }
 
     return (
         <section className="w-full bg-slate-950">
@@ -10,8 +30,8 @@ const FeaturedMovie = () => {
 
                 {/* Imagen de fondo */}
                 <img
-                    src="https://images.openai.com/static-rsc-4/glrK0CCmIMNRbfAcCqpmjoPHF_8BL2nORJ5BjdBWW2GT3imrtps_PZ0XkM97LImzcfoeDCwtUEIVVli5z0vuHWTFJ0Fc2DsODAVixbE59MeNxAI8WWt7jvIrF0CPZ3IEwKD5iDM0P4gyO4M7OSXl8OD8GjLOc6qwi_fTEeM2J66hS8v2hsUk4aGbftmS1t8d?purpose=fullsize"
-                    alt="Joker película destacada"
+                    src={peliculaDestacada.imagen}
+                    alt={peliculaDestacada.nombre}
                     className="absolute inset-0 w-full h-full object-cover object-center"
                 />
 
@@ -26,23 +46,15 @@ const FeaturedMovie = () => {
                     </span>
 
                     <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-wide">
-                        JOKER
+                       {peliculaDestacada.nombre}
                     </h1>
 
                     <div className="flex flex-wrap items-center gap-3 mt-4 text-gray-400 text-sm sm:text-base">
-                        <span>2019</span>
-                        <span>•</span>
-                        <span>Drama</span>
-                        <span>•</span>
-                        <span>Suspenso</span>
-                        <span>•</span>
-                        <span>2h 02min</span>
+                        <span>{peliculaDestacada.categoria}</span>
                     </div>
 
                     <p className="text-gray-300 text-sm sm:text-base md:text-lg max-w-xl mt-5 leading-relaxed">
-                        Arthur Fleck es un hombre ignorado por la sociedad
-                        que, mientras lucha contra sus problemas personales,
-                        comienza a transformarse en el icónico villano de Gotham.
+                        {peliculaDestacada.descripcion}
                     </p>
 
                     <button

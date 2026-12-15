@@ -1,9 +1,15 @@
-import { UserContext } from "../context/UserContext";
+import { UserContext, type ReactNode  } from "../context/UserContext";
 import { useContext } from "react";        
 import { Navigate } from "react-router";          
                                                      
-                                                     
-const ProtectedAdminRoutes = ({children}) => {
+    
+
+interface Props {
+    children:ReactNode;
+    
+}
+
+const ProtectedAdminRoutes = ({children}: Props) => {
     const{user}= useContext(UserContext)
     
         //   redirecciona al home                                                                            

@@ -1,8 +1,31 @@
-import { useState } from "react";
-import { peliculas } from "../data/peliculas";
+// Conectar CategorySlider con localStorage
+
+import { useState, useEffect } from "react";
+import type { Pelicula } from "../data/peliculas";
+
+
 
 export function CategorySlider({ categoria }: { categoria: string }) {
-  const lista = peliculas.filter((p) => p.categoria === categoria && p.publicado);
+// parecen las películas en Home
+  // Su función es recuperar las películas guardadas 
+  // en el navegador y mostrarlas según su categoría, 
+  // siempre que estén publicadas.
+  const [peliculas, setPeliculas] = useState<Pelicula[]>([]);
+
+  useEffect(() => {
+    const guardadas = localStorage.getItem("movies");
+
+    if (guardadas) {
+      setPeliculas(JSON.parse(guardadas));
+    }
+  }, []);
+
+  const lista = peliculas.filter(
+    (p) => p.categoria === categoria && p.publicado
+  );
+
+
+
   const [seleccionada, setSeleccionada] = useState<any>(null);
 
   return (
