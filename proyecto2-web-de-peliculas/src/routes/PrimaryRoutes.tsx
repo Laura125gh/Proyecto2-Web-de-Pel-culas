@@ -1,4 +1,4 @@
-import { Route, Routes, useParams, Link } from "react-router";
+import { Route, Routes, useParams, Link, useNavigate } from "react-router";
 import LayoutApp from "../layout/LayoutApp";
 import HomeScreen from "../views/HomeScreen";
 import NotFoundScreen from "../views/NotFoundScreen";
@@ -8,6 +8,7 @@ import ProtectedAdminRoutes from "./ProtectedAdminRoutes";
 import { peliculas } from "../data/peliculas";
 
 function MovieDetailScreen() {
+  const navigate = useNavigate();
   const { codigo } = useParams();
   const guardadas = JSON.parse(localStorage.getItem("movies") || "[]");
   const todas = guardadas.length > 0 ? guardadas : peliculas;
@@ -26,8 +27,20 @@ function MovieDetailScreen() {
             <h1 className="text-4xl md:text-5xl font-bold mt-4">{peli.nombre}</h1>
             <p className="text-gray-200 mt-4 text-lg leading-relaxed max-w-2xl">{peli.descripcion}</p>
             <div className="flex gap-3 mt-6">
-              <button className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg">▶ Ver Subtitulada</button>
-              <button className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg">▶ Ver Latino</button>
+              <button
+                onClick={() => navigate("/404")}
+                className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg"
+              >
+                ▶ Ver Subtitulada
+              </button>
+
+              <button
+                onClick={() => navigate("/404")}
+                className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg"
+              >
+                ▶ Ver Latino
+              </button>
+
             </div>
             <p className="text-sm text-gray-300 mt-3">Código: {peli.codigo}</p>
           </div>

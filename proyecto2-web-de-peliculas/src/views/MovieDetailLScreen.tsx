@@ -1,8 +1,11 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { peliculas } from "../data/peliculas";
 
 export default function MovieDetailScreen() {
   const { codigo } = useParams();
+
+  const navigate = useNavigate();
+
   const guardadas = JSON.parse(localStorage.getItem("peliculas") || "[]");
   const todas = guardadas.length > 0 ? guardadas : peliculas;
   const peli = todas.find((p: any) => p.codigo === codigo);
@@ -21,10 +24,24 @@ export default function MovieDetailScreen() {
             <span className="bg-blue-500 px-3 py-1 rounded-full text-sm">{peli.categoria}</span>
             <h1 className="text-4xl md:text-5xl font-bold mt-4">{peli.nombre}</h1>
             <p className="text-gray-200 mt-4 text-lg leading-relaxed max-w-2xl">{peli.descripcion}</p>
+
             <div className="flex gap-3 mt-6">
-              <button className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg">▶ Ver Subtitulada</button>
-              <button className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg">▶ Ver Latino</button>
+              <button
+                onClick={() => navigate("/404")}
+                className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg"
+              >
+                ▶ Ver Subtitulada
+              </button>
+
+              <button
+                onClick={() => navigate("/404")}
+                className="bg-cyan-400 text-black font-bold px-5 py-2 rounded-lg"
+              >
+                ▶ Ver Latino
+              </button>
+
             </div>
+            
             <p className="text-sm text-gray-300 mt-3">Código: {peli.codigo} {peli.destacada ? "• ⭐ Destacada" : ""}</p>
           </div>
         </div>

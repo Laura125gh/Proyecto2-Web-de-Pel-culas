@@ -117,7 +117,7 @@ const AdminScreen = () => {
     };
 
     const cerrarSesion = () => {
-        window.location.href = "/loginAdmin";
+        window.location.href = "/admin/login";
     };
 
     return (

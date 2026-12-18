@@ -1,5 +1,5 @@
 import { UserContext } from "../context/UserContext";
-import { useContext, useState } from "react";
+import { useContext, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 
 const LoginAdminScreen = () => {
@@ -9,7 +9,7 @@ const LoginAdminScreen = () => {
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const validar = logIn(correo, password);
 
