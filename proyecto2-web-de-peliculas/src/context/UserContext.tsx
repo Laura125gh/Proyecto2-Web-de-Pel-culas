@@ -1,13 +1,41 @@
 
-import { createContext, useState } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 
-export const UserContext = createContext(null);
 
-const UserContextProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
 
-    const logIn = (correo, password) => {
-        let users = JSON.parse(localStorage.getItem("users")) || [];
+type Props = {
+    children: ReactNode;
+};
+
+type User = {
+    correo: string;
+    id: number;
+    rol: string;
+};
+
+type StoredUser = User & {
+    password: string;
+};
+
+type LoginResult = {
+    ok: boolean;
+    message: string;
+};
+
+type UserContexType = {
+    user: User | null;
+    logIn: (correo: string, password: string) => LoginResult;
+    logOut: () => void;
+};
+
+export const UserContext = createContext<UserContexType | null>(null);
+
+const UserContextProvider = ({ children }: Props) => {
+    const [user, setUser] = useState<User | null>(null);
+
+    const logIn = (correo: string, password: string): LoginResult => {
+        const guardadas = localStorage.getItem("users");
+        let users: StoredUser[] = guardadas ? JSON.parse(guardadas) : [];
 
         if (users.length === 0) {
             users = [

@@ -3,10 +3,6 @@ import { useState, useEffect } from 'react';
 import { peliculas as peliculasIniciales } from "../data/peliculas";
 
 
-
-
-
-
 const AdminScreen = () => {
     const [peliculas, setPeliculas] = useState<any[]>([]);
     const [mostrarModal, setMostrarModal] = useState(false);
