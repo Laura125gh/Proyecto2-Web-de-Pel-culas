@@ -1,6 +1,7 @@
 import { Route, Routes, useParams, Link, useNavigate } from "react-router";
 import LayoutApp from "../layout/LayoutApp";
 import HomeScreen from "../views/HomeScreen";
+import PeliculasScreen from "../views/PeliculasScreen";
 import NotFoundScreen from "../views/NotFoundScreen";
 import LoginAdminScreen from "../views/LoginAdminScreen";
 import AdminScreen from "../views/AdminScreen";
@@ -55,6 +56,7 @@ const PrimaryRoutes = () => {
     <Routes>
       <Route path="/" element={<LayoutApp />}>
         <Route index element={<HomeScreen />} />
+        <Route path="peliculas" element={<PeliculasScreen />} />
         <Route path="pelicula/:codigo" element={<MovieDetailScreen />} />
         <Route path="admin/login" element={<LoginAdminScreen />} />
         <Route

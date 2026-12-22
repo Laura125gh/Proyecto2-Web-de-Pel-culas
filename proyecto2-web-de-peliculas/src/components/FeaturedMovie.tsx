@@ -1,19 +1,25 @@
 import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
-import type { Pelicula } from "../data/peliculas";
+import { peliculas, type Pelicula } from "../data/peliculas";
 
-// Busca en localStorage la película destacada y publicada para mostrarla en Inicio.
 const FeaturedMovie = () => {
     const navigate = useNavigate();
     const [peliculaDestacada, setPeliculaDestacada] = useState<Pelicula | null>(null);
 
     useEffect(() => {
         const guardadas = localStorage.getItem("movies");
+        let destacada: Pelicula | undefined;
+
         if (guardadas) {
-            const peliculas: Pelicula[] = JSON.parse(guardadas);
-            const destacada = peliculas.find((p) => p.destacada && p.publicado);
-            setPeliculaDestacada(destacada || null);
+            const lista: Pelicula[] = JSON.parse(guardadas);
+            destacada = lista.find((p) => p.destacada && p.publicado);
         }
+
+        if (!destacada) {
+            destacada = peliculas.find((p) => p.nombre.toLowerCase() === "joker") || peliculas[0];
+        }
+
+        setPeliculaDestacada(destacada || null);
     }, []);
 
     if (!peliculaDestacada) {
