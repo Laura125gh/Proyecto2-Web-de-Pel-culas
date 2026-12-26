@@ -9,7 +9,7 @@ interface Props {
 }
 
 const ProtectedAdminRoutes = ({children}: Props) => {
-    const{ user }= useContext(UserContext)
+    const { user } = useContext(UserContext)!;
     
         //   redirecciona al home                                                                            
         if (user?.rol === "admin") {      

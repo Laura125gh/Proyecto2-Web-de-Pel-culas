@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router";
 import { peliculas } from "../data/peliculas";
 
 export default function MovieDetailScreen() {

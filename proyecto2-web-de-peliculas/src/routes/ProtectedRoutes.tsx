@@ -12,7 +12,7 @@ interface Props {
 
 
 const ProtectedRoutes = ({ children }: Props) => {
-    const { user } = useContext(UserContext);
+    const { user } = useContext(UserContext)!;
 
     if (!user || user.rol !== "admin") {
         return <Navigate to="/admin/login" />;
